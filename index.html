@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Happy New Year</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A New Year party game in Ukrainian for a group, made to be shown on a TV and run from a laptop. Four separate games: a 2026 trivia quiz, questions about the past year, plans for 2027, and a this-or-that choice game. Dark spruce green with snow and a lights garland. Also: party quiz, would you rather, icebreaker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--fir:#0b3d36;--deep:#072a26;--snow:#f3faf7;--ink:#072a26;--man:#ff8f1f;--red:#c3203a;font-size:clamp(16px,calc(.7vw + 1.3vh),48px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fir);color:var(--snow);font:1rem/1.45 Commissioner,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:700 1rem Commissioner,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:99px;min-height:44px;padding:.45em 1.1em;cursor:pointer}
+button.go{background:var(--man);color:var(--ink);border-color:var(--man);font-size:1.25rem;padding:.6em 1.6em}
+button:hover{filter:brightness(1.1)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#app{position:relative;min-height:100%;display:flex;flex-direction:column;z-index:1}
+header,footer{display:flex;align-items:center;gap:.8rem;padding:.7rem max(16px,2.5vw);flex-wrap:wrap}
+header b{font-size:1.1rem}header .sp,footer .sp{flex:1}
+header button{padding:.3em .9em;font-size:max(14px,.75rem)}
+footer{justify-content:center}footer small{font-size:max(13px,.68rem);opacity:.85;flex-basis:100%;text-align:center}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;padding:1rem max(16px,5vw);text-align:center}
+.q{font-size:min(2.6rem,7vw);max-width:24em}
+.m{display:block;width:100%;height:auto;overflow:visible}
+#snow{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#snow i{position:absolute;top:-3vh;width:.45rem;height:.45rem;background:var(--sn-c,#fff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cg fill=%27none%27 stroke=%27white%27 stroke-width=%271.7%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3Cg transform=%27rotate%2860 12 12%29%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3C/g%3E%3Cg transform=%27rotate%28120 12 12%29%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cg fill=%27none%27 stroke=%27white%27 stroke-width=%271.7%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3Cg transform=%27rotate%2860 12 12%29%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3C/g%3E%3Cg transform=%27rotate%28120 12 12%29%27%3E%3Cpath d=%27M12 2v20M9.4 4.4L12 7l2.6-2.6M9.4 19.6L12 17l2.6 2.6%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:var(--sn-o,.65);animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(4vw,106vh)}}
+.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Головний екран: «Живе фото». 1 u = 1px макета 1288×704 */
+body[data-v=home]{background:#2a1f1b}
+body[data-v=home] #snow{display:none}
+.home{--u:min(100vw/1288,100vh/704)}
+.home main{position:relative;padding:0;gap:0;justify-content:flex-end;align-items:stretch;text-align:left;background:#2a1f1b}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0;z-index:0;background:#2a1f1b}
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.gl{opacity:.4;animation:twinkle ease-in-out infinite}
+.sp{opacity:.8;animation:glint 3.2s linear infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+@keyframes glint{0%{opacity:0}70%{opacity:0}85%{opacity:1}100%{opacity:0}}
+.fade{position:absolute;left:0;right:0;bottom:0;height:calc(240*var(--u));z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(24,15,12,.92) 35%,rgba(24,15,12,0))}
+.ui{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(26*var(--u));padding:0 calc(44*var(--u)) calc(28*var(--u))}
+.games{width:calc(480*var(--u));display:grid;gap:calc(8*var(--u))}
+.gr{display:grid;gap:calc(8*var(--u))}
+.gn{justify-self:start;font:600 calc(17*var(--u))/1.3 Commissioner,"Segoe UI",sans-serif;color:#fff;background:rgba(30,18,14,.78);border-radius:calc(12*var(--u));padding:calc(4*var(--u)) calc(14*var(--u)) calc(5*var(--u))}
+.fun .gn{margin-top:calc(10*var(--u))}
+.games button{display:block;width:100%;min-height:calc(66*var(--u));padding:calc(9*var(--u)) calc(24*var(--u)) calc(10*var(--u));border:0;border-radius:calc(18*var(--u));text-align:left;font:inherit;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(20,8,6,.4);transition:transform .25s}
+.games button:hover,.games button:focus-visible{transform:translateX(calc(12*var(--u)));filter:none}
+.games button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.yr button{background:#a3202f;color:#fff}
+.fun button{background:#f3b660;color:#2c160d}
+.games .big{display:block;font-size:calc(20*var(--u));line-height:1.15}
+.games .d{display:block;font:500 calc(16*var(--u))/1.3 Commissioner,"Segoe UI",sans-serif}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(24*var(--u))}
+.cdw{display:flex;align-items:center;gap:calc(40*var(--u))}
+.cdl{font:700 calc(24*var(--u))/1.2 Unbounded,"Arial Black",sans-serif;color:#fff}
+.timer{display:flex;gap:calc(28*var(--u))}
+.timer div{width:calc(112*var(--u));text-align:center}
+.timer b{display:block;font:800 calc(56*var(--u))/1.1 Unbounded,"Arial Black",sans-serif;color:#ffd493;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:calc(17*var(--u));color:#fff}
+.hny{font:800 calc(40*var(--u))/1.2 Unbounded,"Arial Black",sans-serif;color:#ffd493}
+.home footer{padding:0;gap:calc(12*var(--u));flex-wrap:nowrap;width:auto}
+button.ic{width:max(44px,calc(48*var(--u)));height:max(44px,calc(48*var(--u)));min-height:0;padding:0;display:grid;place-items:center;border:2px solid #fff;color:#fff;background:#2a1a15}
+button.ic:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ic svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){
+.home{--u:1px}
+.ui{padding:24px 16px 28px}
+.games{width:100%}
+.bar{flex-wrap:wrap;align-items:center}
+.cdw{flex-wrap:wrap;gap:12px 20px}
+.timer{gap:12px;width:100%}.timer div{flex:1 1 0;max-width:112px}.timer b{font-size:min(56px,10.5vw)}}
+@media(prefers-reduced-motion:reduce){#snow i{top:var(--y,50vh)}}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:min(100%,58rem)}
+.opts div{background:var(--o-bg);color:var(--o-fg);border-radius:1rem;padding:.75rem 1.1rem;font-size:1.2rem;font-weight:600;text-align:left;display:flex;gap:.8rem;align-items:center;transition:background-color .25s,color .25s}
+.opts div::after{content:"Правильно";flex:none;margin-left:auto;font-size:.65em;font-weight:700;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.opts b{position:relative;flex:none;width:1.55em;height:1.55em;border-radius:50%;background:var(--o-dot);color:var(--o-num);display:grid;place-items:center;transition:background-color .25s,color .25s}
+.opts b::after{content:"";position:absolute;left:50%;top:48%;width:.4em;height:.75em;border:solid #fff;border-width:0 .16em .16em 0;transform:translate(-50%,-60%) rotate(45deg);opacity:0;transition:opacity .25s}
+.opts .yes{background:var(--y-bg);color:var(--y-fg)}.opts .yes b{background:var(--y-dot);color:transparent}.opts .yes b::after{opacity:1}.opts .yes::after{visibility:visible;opacity:1}
+.opts .no{background:var(--n-bg);color:var(--n-fg)}.opts .no b{background:var(--n-dot);color:var(--n-num)}
+@media(max-width:600px){.opts{grid-template-columns:1fr;gap:.6rem}.opts div{font-size:1rem;padding:.55rem .8rem}}
+.tq .q{font-size:min(2.1rem,6vw)}
+.note{font-size:1.1rem;max-width:44em;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.note.show{visibility:visible;opacity:1}
+
+.duel{padding:0;gap:0;flex-direction:row;align-items:stretch;position:relative}
+.side{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;padding:1.5rem 3.2rem;background:#a3202f;color:#fff}
+.side+.side{background:#f3b660;color:#2c160d}
+.side .q{font-size:min(2.5rem,7vw)}
+.or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5.4rem;height:5.4rem;border-radius:50%;background:#fff6e0;color:#2c160d;display:grid;place-items:center;font-size:1.6rem}
+@media(max-width:600px){.duel{flex-direction:column}.side{padding:1.2rem 16px 3rem}.side+.side{padding:3rem 16px 1.2rem}}
+
+
+/* Теми екранів усередині ігор */
+body[data-theme]{background:var(--bg);color:var(--fg)}
+body[data-theme=wine]{--bg:#6b1722;--fg:#fff;--go-bg:#f3b660;--go-fg:#2c160d;--sn-c:#d98f96;--sn-o:.6;--o-bg:#450c15;--o-fg:#fff;--o-dot:#fff;--o-num:#6b1722;--y-bg:#5cc490;--y-fg:#0c2a1d;--y-dot:#0c2a1d;--n-bg:#450c15;--n-fg:#d9b5b8;--n-dot:#a9767c;--n-num:#2b070d}
+body[data-theme=gold]{--bg:#f3b660;--fg:#2c160d;--go-bg:#8f1b2a;--go-fg:#fff;--sn-c:#fff6e0;--sn-o:.8}
+body[data-theme=duel]{--bg:#2a1a15;--fg:#fff;--go-bg:#fff6e0;--go-fg:#2c160d}
+body[data-theme=duel] #snow{display:none}
+/* Додатковий сніг (ще 195 сніжинок, разом +250%) лише в Trivia, Спогадах і Планах */
+#snow i.x{display:none}
+body[data-theme=wine] #snow i.x{display:block}
+@media(max-width:700px){#snow{display:none}}
+/* У повноекранному режимі кнопка «На весь екран» зайва; після Escape повертається */
+:fullscreen [data-a=full]{display:none}
+body[data-theme] button.go{background:var(--go-bg);color:var(--go-fg);border-color:var(--go-bg)}
+body[data-theme] :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+</style></head><body>
+<div id="snow" aria-hidden="true"></div>
+<div id="app"></div>
+<script>{
+const D={
+quiz:`Який фільм став найкращим на «Оскарі-2026»? | «Одна битва за іншою» | «Грішники» | «Гамнет» | «Франкенштейн» | Режисер Пол Томас Андерсон узяв і «Оскар» за режисуру. А «Грішники» мали рекордну кількість номінацій: 16.
+Хто отримав «Оскар»-2026 за найкращу чоловічу роль? | Майкл Б. Джордан | Тімоті Шаламе | Леонардо Ді Капріо | Ітан Гоук | За «Грішників». Це його перший «Оскар».
+Який фільм зібрав у США понад 350 мільйонів доларів за перші вихідні в прокаті? | «Людина-павук: Новий день» | «Одіссея» | «Історія іграшок 5» | «Супербрати Маріо: Галактика» | За уточненими даними Sony – близько 360 млн $, тобто більше за рекорд «Месників: Завершення» (357 млн $). У світі прем’єрний вікенд склав майже мільярд.
+Який серіал став найкращою драмою на «Еммі»-2026? | «The Pitt» | «Pluribus» | «Paradise» | «The Diplomat» | Другий рік поспіль. Медична драма також виграла «Золотий глобус» у цій категорії.
+Який комедійний серіал виграв рекордні 14 «Еммі» і став абсолютним рекордсменом серед комедій? | «Widow’s Bay» | «The Studio» | «The Bear» | «Abbott Elementary» | Серіал Apple TV. «The Studio» Сета Рогена виграв «Золотий глобус» у січні, але на «Еммі» поступився.
+Який клімат-феномен у 2026 році отримав приставку «супер»? | Ель-Ніньо | Ла-Нінья | Мусони | Полярний вихор | Індекс океану в зоні Ніньо-3.4 сягнув +2,7 °C. Вчені очікують, що ця подія стане найсильнішою за всю історію спостережень.
+Який альбом отримав «Греммі»-2026 як альбом року? | «DeBÍ TiRAR MáS FOToS» (Bad Bunny) | «GNX» (Kendrick Lamar) | «Mayhem» (Lady Gaga) | «Man’s Best Friend» (Sabrina Carpenter) | Це перший в історії переважно іспаномовний альбом-переможець у цій номінації.
+Яка пісня Біллі Айліш і Фіннеаса отримала «Греммі»-2026 як пісня року? | «WILDFLOWER» | «Birds of a Feather» | «Lunch» | «What Was I Made For?» | Фіннеас – рідний брат і співавтор Біллі. «Записом року» став «Luther» Кендріка Ламара й SZA.
+Яка пісня стала найпопулярнішою на Spotify у світі 2026 року? | «End of Beginning» – Djo | «Die With a Smile» | «Golden» | «Choosin’ Texas» | Це не новинка, а трек 2022 року. Djo – музичний проєкт Джо Кірі, актора «Дуже дивних справ».
+Яка країна виграла Євробачення-2026 у Відні? | Болгарія | Ізраїль | Румунія | Австралія | DARA з піснею «Bangaranga» набрала 516 балів. Ізраїль другий – 343 бали.
+Яке місце посіла LELÉKA з піснею «Рідним» на Євробаченні-2026? | 9 | 3 | 5 | 14 | Переміг DARA з Болгарії, а Україна фінішувала дев’ятою.
+Хто з’явився несподіваним гостем на шоу Bad Bunny в перерві Super Bowl LX? | Леді Гага | Тейлор Свіфт | Бейонсе | Бруно Марс | Гага заспівала «Die With a Smile». Також на сцені були Рікі Мартін і Cardi B.
+Хто став найкращим новим артистом на «Греммі»-2026? | Olivia Dean | KATSEYE | sombr | Lola Young | KATSEYE отримали на Spotify першу премію Global Breakthrough Artist – за прорив року.
+Що означає слово «mogging», яке Collins обрав словом року-2026? | Перевершувати когось і затьмарювати | Нескінченно гортати новини | Відкладати все на потім | Знімати себе на відео | Слово походить від скорочення AMOG – Alpha Male Of the Group.
+Яка гра стала найпопулярнішою в світовому топі пошуків Google-2026? | GTA VI | Pokémon Pokopia | Forza Horizon 6 | The Legend of Zelda: Ocarina of Time | Rockstar переносила вихід GTA VI на 19 листопада 2026. Другою у списку була Pokémon Pokopia.
+Який запит очолив новинний топ пошуків Google-2026 у світі? | Gold rate today (ціна золота) | Iran | Hantavirus | Election results | Друге й третє місця – Iran та Hantavirus.
+Що вперше показала Apple на презентації 9 вересня 2026 року? | Складаний iPhone | Базовий iPhone 18 | Окуляри доповненої реальності | Електромобіль Apple Car | Складаний iPhone назвали Duo, він коштує від 1 999 $. Разом із ним з’явилися iPhone 18 Pro та Pro Max. А базовий iPhone 18 Apple відклала до весни 2027-го.
+Що вперше зробив Starship від SpaceX 28 вересня 2026 року? | Вийшов на орбіту Землі | Сів на Місяць | Долетів до Марса | Доставив людей на МКС | Це був 14-й тестовий політ найбільшої у світі ракети.
+Яке слово Оксфорд обрав словом року-2026? | slopaganda | mogging | maxxing | rage bait | Це пропаганда, створена генеративним ШІ. Вживання слова зросло приблизно на 1300%. Rage bait було словом 2025-го.
+Хто став чемпіоном світу з футболу 2026? | Іспанія | Аргентина | Франція | Англія | Фінал закінчився 1:0 в додатковий час на користь Іспанії.
+Хто став найкращим бомбардиром ЧС-2026? | Кіліан Мбаппе | Ліонель Мессі | Ерлінг Голанд | Ламін Ямаль | 10 голів. Мессі – 8 голів. Мбаппе першим виграв «Золоту бутсу» двох ЧС поспіль.
+Хто виграв Лігу чемпіонів 2025/26? | ПСЖ | Арсенал | Барселона | Баварія | Фінал у Будапешті: 1:1, а в серії пенальті 4:3. ПСЖ захистили торішній титул.
+Хто став чемпіоном «Формули-1» 2026 року? | Кімі Антонеллі | Ландо Норріс | Макс Ферстаппен | Джордж Расселл | Йому 20 років – наймолодший чемпіон в історії. Mercedes також виграв Кубок конструкторів.
+Хто виграв «Золотий м’яч»-2026? | Гаррі Кейн | Кіліан Мбаппе | Ламін Ямаль | Родрі | Перший англієць після Майкла Оуена (2001). Церемонію вперше провели не в Парижі, а в Лондоні.
+Що сталося на сцені під час шоу Bad Bunny на Super Bowl LX? | Справжнє весілля пари | Оголосили вагітність | Зламалася сцена | Виступила Бейонсе | Представник артиста підтвердив: весілля було справжнім. А виступ став першим на Super Bowl повністю іспанською.
+Хто отримав Нобелівську премію миру 2026 року? | Наві Піллей | Папа Лев XIV | Грета Тунберг | Всесвітня організація охорони здоров’я | 85-річна суддя з Південної Африки, колишня Верховна комісарка ООН з прав людини. Оголосили її 9 жовтня в Осло.
+Де навесні 2026 року стався міжнародний спалах андського хантавірусу? | На круїзному лайнері | На нафтовій платформі | На військовій базі | У літаку | Судно вийшло з Ушуаї (Аргентина) 1 квітня. На борту були люди з 23 країн. ВООЗ оголосила спалах завершеним 2 липня.
+Чий тур заробив найбільше в 2026 році за версією Pollstar? | BTS, «Arirang World Tour» | Bruno Mars | The Weeknd | Bad Bunny | Приблизно 771,5 млн $. Bruno Mars відстав майже на два мільйони: 769,2 млн $.
+Як називається розширена версія альбому Тейлор Свіфт «The Life of a Showgirl», анонсована у вересні 2026 року? | «The Encore» | «The Finale» | «The Afterparty» | «The Curtain Call» | Чотири нові пісні. Головний сингл «Patient Zero» встановив рекорд Spotify за добою серед виконавиць.
+Який байопік про короля поп-музики перетнув мільярд доларів у прокаті 2026 року? | «Майкл» | «Невідомий» (A Complete Unknown) | «Елвіс» | «Боб Марлі: Одна любов» | Це один із перших мільярдників року, разом із «Супербратами Маріо: Галактика».
+Хто став найпрослуховуванішим артистом світу на Spotify за 2026 рік? | Bad Bunny | Drake | Taylor Swift | The Weeknd | Понад 19,5 млрд прослуховувань, і вже п’ятий раз, чого раніше не було ні в кого. Drake і Свіфт ідуть другим і третім.
+Який серіал став найпопулярнішим за переглядами в стрімінгах у першій половині 2026 року (за Nielsen)? | «Дивні дива» (Stranger Things) | «Блуї» (Bluey) | «Ординатор» (The Pitt) | «Венздей» | Приблизно 23,3 млрд хвилин переглядів, а «Блуї» відстав усього на пів мільярда. Фінал, що вийшов на межі 2025 і 2026 років, поставив рекорд Netflix у Новий рік.
+Який собор після завершення головної вежі в лютому 2026 року став найвищою церквою світу? | Саграда Фамілія в Барселоні | Ульмський мюнстер | Кельнський собор | Собор Святого Петра у Ватикані | Вежа Ісуса Христа сягнула 172,5 м, а хрест установили 20 лютого. Раніше рекорд тримав Ульмський мюнстер, 161,5 м.
+Яка протока опинилася в центрі конфлікту США й Ірану в 2026 році? | Ормузька | Босфор | Малаккська | Гібралтарська | Через неї проходить приблизно п’ята частина світової морської торгівлі нафтою, тому вона спричинила стрибки цін на пальне.
+Яка компанія в 2026 році досягла рекордної ринкової вартості понад 5,5 трлн $? | Nvidia | Apple | Microsoft | Alphabet (Google) | Nvidia першою в історії перетнула позначки 4 трлн $ і 5 трлн $. У травні 2026 року її вартість сягала близько 5,7 трлн $.`,
+past:`Яка маленька радість зробила цей рік кращим?
+Яка подорож або поїздка запам’яталася найбільше?
+Яка спонтанна ідея виявилася найкращою?
+Який момент року ти хотів би показати собі з минулого Нового року?
+Яку фразу ти найчастіше повторював цього року?
+Яка найбільш імпульсивна покупка року?
+Який пошуковий запит у Google найкраще описує твій 2026 рік?
+Яку пораду від когось ти запам’ятав на весь рік?
+У чому ти став набагато кращим, ніж був рік тому?
+Яке переконання або думку ти змінив цього року?
+Який застосунок ти відкривав найчастіше (крім очевидних)?
+Яка річ стала твоїм особистим мастхевом цього року?
+Яка покупка 2026 року була найкращою?
+На що було найбільше шкода грошей?
+Який серіал чи фільм року ти радиш усім?
+Опиши свій 2026 рік трьома словами.
+Яке рішення року було найсміливішим?
+Який був найкращий день літа?
+На що пішло непристойно багато часу цього року?
+За що ти хочеш подякувати 2026-му?`,
+plan:`Яке твоє найбільше особисте бажання на 2027 рік?
+Куди ти мрієш поїхати наступного року?
+Що нового ти хотів би спробувати у 2027-му?
+Від чого хочеш відмовитися наступного року?
+Яку річ хочеш нарешті перестати відкладати?
+Якого професійного досягнення хочеш у 2027 році?
+Яку подію або концерт не хочеш пропустити?
+Який місяць наступного року чекаєш найбільше і чому?
+Яку фразу ти хотів би частіше говорити собі у 2027 році?
+Яким ти уявляєш свій ідеальний день у 2027 році?
+Що має статися, щоб наприкінці 2027-го ти сказав: «Це був неймовірний рік»?
+Що ми маємо зробити всі разом у 2027-му?`,
+duel:`Олів’є | Шуба
+Море | Гори
+Мандарини | Шоколад
+Знати своє майбутнє | Змінити одну річ у минулому
+Рік без солодкого | Рік без соцмереж
+Прокидатися о 5:00 | Лягати о 5:00
+Відпустка на пляжі | Відпустка з наплічником
+Мільйон сьогодні | По 10 тисяч щомісяця до кінця життя
+Читати думки | Ставати невидимкою
+Завжди запізнюватися на 20 хвилин | Завжди приходити на годину раніше
+Кіт | Собака
+Жити без музики | Жити без кіно
+Переїхати в село | Жити в центрі мегаполіса
+Вечірка до ранку | Плед, чай і серіал
+Говорити всіма мовами | Грати на всіх інструментах
+Готувати | Мити посуд
+Подорож у минуле | Подорож у майбутнє
+Рік без кави | Рік без сиру
+Співати щоразу, коли говориш | Танцювати щоразу, коли йдеш
+Бути найрозумнішим у кімнаті | Бути найсмішнішим у кімнаті
+Показати всім історію браузера | Показати всім галерею телефона
+Літо цілий рік | Зима цілий рік
+Полетіти на Місяць | Пірнути на дно океану
+Дарувати подарунки | Отримувати подарунки
+Застрягти в ліфті з колишніми | Застрягти в ліфті з начальством
+Зйомки в реаліті-шоу | Стендап перед тисячею людей
+Чесна гірка правда | Приємна брехня
+Рік без телефона за 100 000 $ | Телефон лишається зі мною
+Вареники | Піца
+Завжди мокрі шкарпетки | Завжди камінець у взутті
+Завжди говорити тільки правду | Ніколи не чути чужої брехні
+Безлімітні подорожі | Безлімітна доставка їжі
+Жити в будинку біля океану | Жити в пентхаусі з видом на місто
+Мати ідеальну пам’ять | Миттєво забувати все погане
+Виграти 10 мільйонів у лотерею | Отримувати зарплату мрії все життя
+Завжди мати ідеальну зачіску | Завжди мати ідеальний вигляд на фото
+Не користуватися ліфтом | Не користуватися ескалаторами
+Знати всі відповіді на екзаменах | Завжди вигравати в будь-якій грі
+Один рік жити в іншій країні | Один рік подорожувати світом
+Мати особистого кухаря | Мати особистого прибиральника
+Ніколи більше не стояти в заторах | Ніколи більше не стояти в чергах
+Вміти телепортуватися | Вміти зупиняти час
+Завжди мати +25°C | Завжди мати +15°C
+Відмовитися від ранкового душу | Відмовитися від вечірнього душу
+Їсти лише солодке | Їсти лише солоне
+Жити без інтернету | Жити без кондиціонера
+Отримати відповідь на будь-яке одне запитання | Виконати будь-яке одне бажання
+Мати безлімітний гардероб | Мати безлімітну косметику
+Завжди знати, коли тобі брешуть | Завжди знати, що про тебе думають
+Провести місяць у розкішному готелі | Провести місяць у затишному будиночку в лісі
+Ніколи не прибирати вдома | Ніколи не готувати їжу
+Бути відомим у всьому світі | Бути дуже багатим, але анонімним
+Повернути один втрачений день | Побачити один день зі свого майбутнього
+Мати можливість літати | Дихати під водою
+Завжди їздити тільки на таксі | Завжди подорожувати тільки потягами
+Забути всі паролі | Забути всі дні народження
+Мати ще одну годину в кожному дні | Мати ще один вихідний щотижня
+Ніколи не відчувати втому | Ніколи не відчувати стрес
+Зустрітися зі своїм 10-річним собою | Зустрітися зі своїм 80-річним собою
+Завжди знаходити гроші в кишенях | Завжди знаходити в холодильнику улюблену їжу`,
+who:`Хто найімовірніше проспить Новий рік?
+Хто найімовірніше стане відомим блогером?
+Хто найімовірніше кине «нове життя» вже 3 січня?
+Хто найімовірніше заговорить із незнайомцем у ліфті?
+Хто найімовірніше відкриє власну справу?
+Хто найімовірніше заплаче на фільмі, який усі вважають смішним?
+Хто найімовірніше виживе на безлюдному острові?
+Хто найімовірніше купить непотрібну річ на розпродажі?
+Хто найімовірніше потрапить у новини?
+Хто найімовірніше напише книжку?
+Хто найімовірніше пам’ятатиме про ваші обіцянки через рік?
+Хто найімовірніше спонтанно купить квитки в іншу країну?
+Хто найімовірніше загубиться навіть із Google Maps?
+Хто найімовірніше випадково розкриє чужий секрет?
+Хто найімовірніше заведе ще одного домашнього улюбленця?
+Хто найімовірніше витратить усі гроші в перший день відпустки?
+Хто найімовірніше виживе під час зомбі-апокаліпсису?
+Хто найімовірніше піде з роботи заради мрії?
+Хто найімовірніше випадково стане мемом?
+Хто найімовірніше організує спільну подорож для всіх?
+Хто найімовірніше почне вчити нову мову й кине через тиждень?
+Хто найімовірніше виграє в лотерею, але загубить квиток?
+Хто найімовірніше переїде жити в іншу країну?
+Хто найімовірніше влаштує вечірку без жодного приводу?
+Хто найімовірніше випадково відправить повідомлення не в той чат?
+Хто найімовірніше стане учасником телевізійного шоу?
+Хто найімовірніше через 10 років скаже: «А пам’ятаєте, як ми тоді…»
+Хто найімовірніше спонтанно змінить плани й вирушить у пригоду?
+Хто найімовірніше забуде, навіщо зайшов у кімнату?
+Хто найімовірніше стане душею будь-якої компанії?`};
+const L={quiz:['Trivia 2026','Питання | правильна | хибна | хибна | хибна | коментар'],past:['Спогади про 2026','Одне питання в рядку'],plan:['Плани на 2027','Одне питання в рядку'],duel:['Або – або','Варіант | Варіант'],who:['Хто з нас?','Одне питання в рядку']};
+const N={quiz:Infinity,past:20,plan:12,duel:Infinity,who:Infinity};
+const H={quiz:'Рандомні питання про події 2026.',past:'Згадуємо, яким був минулий рік.',plan:'Мрії та плани.',duel:'На рахунок «три» усі показують свій вибір.',who:'На рахунок «три» кожен показує пальцем на когось.'};
+const G=[['Про рік, що минає, і рік, що настає','yr',['quiz','past','plan']],['Пограємо й посміємось','fun',['duel','who']]];
+
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const any=a=>a[Math.random()*a.length|0];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let S={v:'home',pool:{},g:null};
+localStorage.removeItem('ng27-text');let hist=[];
+
+const parse=(k,txt)=>{const ok=[],bad=[];txt.split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{const p=l.split('|').map(x=>x.trim());
+  (k==='quiz'?p.length>=5&&p.slice(0,5).every(Boolean):k==='duel'?p.length===2&&p.every(Boolean):true)?ok.push(k==='quiz'||k==='duel'?p:[l]):bad.push(l)});return{ok,bad}};
+const list=k=>parse(k,D[k]).ok;
+const take=(k,n)=>{const l=list(k),ok=new Set(l.map(String));if(n>=l.length){S.pool[k]=[];return shuf(l)}let p=(S.pool[k]||[]).filter(x=>ok.has(String(x)));if(p.length<n){const h=new Set(p.map(String));p=p.concat(shuf(list(k).filter(x=>!h.has(String(x)))))}const r=p.splice(0,n);S.pool[k]=p;return r};
+
+const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;pointer-events:none;left:${Math.random()*100}vw;top:-3vh;width:.6rem;height:1rem;background:${any(['#ff8f1f','#c3203a','#fff','#ffd36b'])}`;document.body.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.random()*20-10}vw,108vh) rotate(${Math.random()*900}deg)`}],{duration:1800+Math.random()*1800,easing:'ease-in'}).onfinish=()=>e.remove()}};
+
+
+
+const head=(t,s='')=>`<header><button data-a="home">Меню</button><b>${t}</b><span class="sp"></span><b>${s}</b><button data-a="full">На весь екран</button></header>`;
+const foot=(label,hint='',skip='')=>`<footer>${hist.length?'<button data-a="back">Назад</button>':''}<button class="go" data-a="next">${label}</button>${skip}<small>Пробіл – далі, Backspace – назад${hint}</small></footer>`;
+
+
+const GL=[[505,115,95],[697,102,95],[863,88,100],[815,177,90],[418,232,90],[567,222,95],[190,260,85],[50,373,85],[1180,8,95],[1310,8,95],[1480,15,95],[1826,1305,120],[2325,1130,150],[1870,40,90]];
+const SP=[[1628,622,30],[1832,628,38],[1713,776,34],[1735,668,24],[1592,706,22],[1668,540,22],[1790,720,24]];
+const star=(x,y,r)=>{const k=r*.12;return `M${x} ${y-r}L${x+k} ${y-k}L${x+r} ${y}L${x+k} ${y+k}L${x} ${y+r}L${x-k} ${y+k}L${x-r} ${y}L${x-k} ${y-k}Z`};
+const sparks=()=>`<svg class="fx" viewBox="0 0 2350 1568" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff0cf" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc774" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>${GL.map(([x,y,r],i)=>`<circle class="gl" cx="${x}" cy="${y}" r="${r}" fill="url(#glow)" style="animation-duration:${(3.4+i*.73%2.6).toFixed(2)}s;animation-delay:-${(i*1.37%5).toFixed(2)}s"/>`).join('')}${SP.map(([x,y,r],i)=>`<path class="sp" d="${star(x,y,r)}" fill="#fff6dd" style="animation-delay:-${(i*.47).toFixed(2)}s"/>`).join('')}</svg>`;
+const V={
+home(){return `<main><img class="photo" src="christmas-tree.jpg" alt="">${sparks()}<div class="fade"></div>
+<div class="ui"><nav class="games" aria-label="Ігри">${G.map(([t,c,ks])=>`<section class="gr ${c}"><h2 class="gn">${t}</h2>${ks.map(k=>`<button data-a="start" data-k="${k}"><span class="big">${L[k][0]}</span><span class="d">${H[k]}</span></button>`).join('')}</section>`).join('')}</nav>
+<div class="bar"><div id="cd"></div>
+<footer><button class="ic" data-a="full" aria-label="На весь екран" title="На весь екран (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></footer></div></div></main>`},
+play(){const g=S.g,k=g.k,c=g.deck[g.i],pr=`${g.i+1} / ${g.deck.length}`,t=L[k][0],a=g.step==='a',s=g.step;
+if(k==='quiz')return head(t,pr)+`<main class="tq"><h2 class="q">${esc(c[0])}</h2><div class="opts">${g.perm.map((o,i)=>`<div data-st="${a?(o===1?'yes':'no'):''}"><b>${i+1}</b>${esc(c[o])}</div>`).join('')}</div><p class="note" data-st="${a?'show':''}"${a?'':' aria-hidden="true"'}>${esc(c[5]||'')}</p></main>`+foot(a?'Далі':'Показати відповідь');
+if(k==='duel')return head(t,pr)+`<main class="duel">${[0,1].map(j=>`<section class="side"><h2 class="q">${esc(c[j])}</h2></section>`).join('')}<div class="or big">чи</div></main>`+foot('Далі');
+return head(t,pr)+`<main class="pop"><h2 class="q">${esc(c[0])}</h2></main>`+foot('Далі')},
+end(){return head(L[S.g.k][0])+`<main><h2 class="q">Це всі питання. Дякуємо за гру!</h2></main>`+foot('У меню')}
+};
+const PR=new Intl.PluralRules('uk'),UN=[['день','дні','днів'],['година','години','годин'],['хвилина','хвилини','хвилин'],['секунда','секунди','секунд']];
+const word=(v,f)=>f[{one:0,few:1}[PR.select(v)]??2];
+const cd=()=>{const e=$('#cd');if(!e)return;const n=new Date(),y=n.getMonth()===0&&n.getDate()<15?0:new Date(n.getFullYear()+1,0,1)-n;
+if(!y){e.innerHTML=`<p class="hny">З Новим ${n.getFullYear()} роком!</p>`;return}
+const s=Math.ceil(y/1e3),u=[s/86400|0,s/3600%24|0,s/60%60|0,s%60];
+e.innerHTML=`<div class="cdw"><p class="cdl">До Нового<br>Року</p><div class="timer">${u.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${word(v,UN[i])}</small></div>`).join('')}</div></div>`};
+setInterval(cd,1000);
+const draw=()=>{app.className=document.body.dataset.v=S.v;const k=S.g?.k,th=S.v==='home'?'':k==='who'?'gold':k==='duel'?'duel':'wine';if(th)document.body.dataset.theme=th;else delete document.body.dataset.theme;app.innerHTML=V[S.v]();app.offsetHeight;app.querySelectorAll('[data-st]').forEach(e=>e.dataset.st&&e.classList.add(e.dataset.st));cd();if(S.v!=='edit')store('ng27',S)};
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
+const openQ=()=>{const g=S.g;g.step='q';g.perm=shuf([1,2,3,4])};
+const A={
+home(){S.v='home';S.g=null;hist=[]},
+full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}return 1},
+back(){if(!hist.length)return 1;S=JSON.parse(hist.pop())},
+start(e){const k=e.dataset.k;hist=[];S.v='play';S.g={k,deck:take(k,N[k]),i:0};openQ()},
+next(){
+ if(S.v==='end')return A.home();
+ if(S.v!=='play')return 1;
+ const g=S.g;
+ push();
+ if(g.k==='quiz'&&g.step==='q'){g.step='a'}
+ else if(++g.i<g.deck.length)openQ();
+ else{S.v='end';confetti()}}};
+const inGame=()=>history.state?.in===1;
+const sync=()=>{if(S.v!=='home'&&!inGame())history.pushState({in:1},'');else if(S.v==='home'&&inGame())history.back()};
+const run=(a,e)=>{if(a==='home'&&inGame()&&S.v!=='home'){history.back();return}if(!A[a](e))draw();sync()};
+addEventListener('popstate',()=>{if(S.v!=='home'){A.home();draw()}else if(inGame())history.back()});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(e.detail)b.blur();run(b.dataset.a,b)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ const c=e.code,play=/^(play|end)$/.test(S.v);
+ if(/^(Space|Enter|ArrowRight|PageDown)$/.test(c)){if(/Space|Enter/.test(c)&&e.target.closest('button')?.matches(':focus-visible'))return;if(play){e.preventDefault();run('next')}}
+ else if(/^(Backspace|ArrowLeft|PageUp)$/.test(c)){if(play){e.preventDefault();run('back')}}
+ else if(c==='KeyF')run('full')});
+$('#snow').innerHTML=[...Array(273)].map((_,i)=>`<i${i>77?' class="x"':''} style="left:${i*37%100+(i>77?i*7%10/10:0)}vw;--y:${i*29%100}vh;animation-duration:${9+i%7*2}s;animation-delay:-${i*1.7}s;scale:${.5+i%4*.25}"></i>`).join('');
+const start=d=>{const s=d?.S||load('ng27',null);if(s&&V[s.v]){S={...S,...s};delete S.names;delete S.score}draw();sync()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>
