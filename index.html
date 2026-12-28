@@ -56,9 +56,8 @@ body[data-v=home] #snow{display:none}
 .fun button{background:#f3b660;color:#2c160d}
 .games .big{display:block;font-size:calc(20*var(--u));line-height:1.15}
 .games .d{display:block;font:500 calc(16*var(--u))/1.3 Commissioner,"Segoe UI",sans-serif}
-.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(24*var(--u))}
+.bar{display:flex;flex-direction:row-reverse;align-items:flex-end;justify-content:space-between;gap:calc(24*var(--u))}
 .cdw{display:flex;align-items:center;gap:calc(40*var(--u))}
-.cdl{font:700 calc(24*var(--u))/1.2 Unbounded,"Arial Black",sans-serif;color:#fff}
 .timer{display:flex;gap:calc(28*var(--u))}
 .timer div{width:calc(112*var(--u));text-align:center}
 .timer b{display:block;font:800 calc(56*var(--u))/1.1 Unbounded,"Arial Black",sans-serif;color:#ffd493;font-variant-numeric:tabular-nums}
@@ -72,7 +71,7 @@ button.ic svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2;
 .home{--u:1px}
 .ui{padding:24px 16px 28px}
 .games{width:100%}
-.bar{flex-wrap:wrap;align-items:center}
+.bar{flex-direction:row;flex-wrap:wrap;align-items:center}
 .cdw{flex-wrap:wrap;gap:12px 20px}
 .timer{gap:12px;width:100%}.timer div{flex:1 1 0;max-width:112px}.timer b{font-size:min(56px,10.5vw)}}
 @media(prefers-reduced-motion:reduce){#snow i{top:var(--y,50vh)}}
@@ -320,7 +319,7 @@ const word=(v,f)=>f[{one:0,few:1}[PR.select(v)]??2];
 const cd=()=>{const e=$('#cd');if(!e)return;const n=new Date(),y=n.getMonth()===0&&n.getDate()<15?0:new Date(n.getFullYear()+1,0,1)-n;
 if(!y){e.innerHTML=`<p class="hny">З Новим ${n.getFullYear()} роком!</p>`;return}
 const s=Math.ceil(y/1e3),u=[s/86400|0,s/3600%24|0,s/60%60|0,s%60];
-e.innerHTML=`<div class="cdw"><p class="cdl">До Нового<br>Року</p><div class="timer">${u.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${word(v,UN[i])}</small></div>`).join('')}</div></div>`};
+e.innerHTML=`<div class="cdw"><div class="timer">${u.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${word(v,UN[i])}</small></div>`).join('')}</div></div>`};
 setInterval(cd,1000);
 const draw=()=>{app.className=document.body.dataset.v=S.v;const k=S.g?.k,th=S.v==='home'?'':k==='who'?'gold':k==='duel'?'duel':'wine';if(th)document.body.dataset.theme=th;else delete document.body.dataset.theme;app.innerHTML=V[S.v]();app.offsetHeight;app.querySelectorAll('[data-st]').forEach(e=>e.dataset.st&&e.classList.add(e.dataset.st));cd();if(S.v!=='edit')store('ng27',S)};
 const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
